@@ -5,6 +5,15 @@
     android:layout_height="match_parent"
     android:background="#FF000000">
 
+    <!-- Optional photo wallpaper: wallpaper.jpg in the app's files folder on the TV (see README). -->
+    <ImageView
+        android:id="@+id/wallpaper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:importantForAccessibility="no" />
+
     <!-- Ambient glow in the colour of the focused dock app. -->
     <View
         android:id="@+id/ambient"

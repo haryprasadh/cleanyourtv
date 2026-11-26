@@ -1,0 +1,35 @@
+# OnePlus Y Series (Skyworth, codename shibuya), Android TV 11, firmware RTO9.231122.002
+# MediaTek m5621, 925 MB RAM (low_ram), stock Google TV launcher.
+#
+# Apply:   adb shell pm disable-user --user 0 <pkg>      (one per call)
+# Undo:    adb shell pm enable <pkg>
+#          or TV_HOST=<tv ip> tools/restore.sh examples/oneplus-y-series/debloat.txt
+# Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
+#
+# Keep enabled on this TV: com.google.android.tv.remote.service (phone remote),
+# com.google.android.apps.mediashell (Chromecast), com.oneplus.tv.remote (OnePlus Connect),
+# com.airoha.ble.ota (remote firmware updates), com.mediatek.* TV/input services,
+# com.google.android.tungsten.setupwraith (needed to re-sign in to Google).
+
+# Retail / demo content
+fusion.android.tv.demo                 # shop demo mode, runs in background
+com.smartdevice.common.demonow         # Demo Now store videos
+com.Smartdevice.emanual                # E-Manual
+
+# Preloaded apps nobody asked for
+com.google.android.play.games
+com.google.android.videos              # Play Movies & TV, being retired by Google
+com.google.android.feedback
+com.android.printspooler
+
+# Promos, auto-installs and recommendation rows
+android.autoinstalls.config.skyworth   # pushes partner apps
+com.google.android.leanbacklauncher.partnercustomizer
+com.google.android.tvrecommendations   # ~16 MB, feeds home-screen rows
+
+# Optional (chosen on this TV)
+com.google.android.backdrop            # Ambient screensaver; screensaver turned off
+com.google.android.katniss             # Google voice search / Assistant, ~46 MB; remote mic needs it
+
+# Turned off later (no voice search, nothing else uses it)
+com.google.android.tts                 # Google text-to-speech, woke up at every boot

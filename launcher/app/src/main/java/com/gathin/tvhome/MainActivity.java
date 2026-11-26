@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
@@ -40,6 +42,7 @@ import androidx.dynamicanimation.animation.SpringForce;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -60,6 +63,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private FrameLayout root;
     private GlassView glass;
     private View ambient;
+    private ImageView wallpaper;
+    private long wallpaperStamp = -1;
     private TextView heroName;
     private GradientDrawable ambientGlow;
     private int ambientColor;
@@ -93,6 +98,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         root = findViewById(R.id.root);
         glass = findViewById(R.id.glass);
         ambient = findViewById(R.id.ambient);
+        wallpaper = findViewById(R.id.wallpaper);
         heroName = findViewById(R.id.heroName);
         ambientGlow = new GradientDrawable();
         ambientGlow.setGradientType(GradientDrawable.RADIAL_GRADIENT);
@@ -174,6 +180,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         heroShown = false;
         heroName.setAlpha(0f);
         ambient.setAlpha(0f);
+        loadWallpaper();
         adapter.reload();
         grid.scheduleLayoutAnimation();
         updateGreeting();
@@ -280,6 +287,22 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         } else {
             heroName.setY(y);
         }
+    }
+
+    /**
+     * Shows wallpaper.jpg from the app's external files folder when present, so a photo can be swapped
+     * with adb push and no rebuild. The colour glow is turned off over a photo so faces aren't tinted.
+     */
+    private void loadWallpaper() {
+        File dir = getExternalFilesDir(null);
+        File file = dir == null ? null : new File(dir, "wallpaper.jpg");
+        long stamp = file != null && file.isFile() ? file.lastModified() : 0;
+        if (stamp == wallpaperStamp) return;
+        wallpaperStamp = stamp;
+        Bitmap bmp = stamp == 0 ? null : BitmapFactory.decodeFile(file.getPath());
+        wallpaper.setImageBitmap(bmp);
+        wallpaper.setVisibility(bmp == null ? View.GONE : View.VISIBLE);
+        ambient.setVisibility(bmp == null ? View.VISIBLE : View.GONE);
     }
 
     private void setAmbient(int color) {
